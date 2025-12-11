@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍜 Home - ร้านอาหารสุดพิเศษ</title>
+    <style>
+/* การตั้งค่าพื้นฐาน */
+body {
+    font-family: 'Sukhumvit', 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f2ed; /* สีครีมอ่อน */
+    color: #333;
+}
+
+/* แถบโปรโมชั่น/แบนเนอร์ */
+.promo-banner {
+    background-color: #778873; /* สีน้ำตาลเข้ม */
+    color: #F1F3E0;
+    padding: 5px 20px;
+    text-align: center;
+}
+
+.promo-banner h1 {
+    margin-bottom: 5px;
+    font-size: 2.5em;
+    color: rgb(255, 255, 255); /* เพิ่มสไตล์สำหรับ H1 ในแบนเนอร์ */
+    text-shadow: -3px -1px 10px #EAD8A4;
+    padding-top: 20px;
+}
+
+.promo-banner p {
+    font-size: 1.1em;
+}
+
+/* ระบบจองโต๊ะ */
+.booking-system {
+    padding: 20px;
+    background-color: #fff;
+    border-bottom: 1px solid #eee;
+    text-align: center;
+}
+
+.booking-system h2 {
+    color: #7a9e70; /* สีส้มอมน้ำตาล */
+}
+
+.booking-fields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 15px;
+    justify-content: center;
+}
+
+.booking-system select, 
+.booking-system input[type="date"], 
+.booking-system input[type="time"],
+.booking-system input[type="number"] {
+    padding: 12px;
+    border: 1px solid #778873;
+    border-radius: 4px;
+    flex-grow: 1;
+    min-width: 180px;
+    font-size: 1em;
+}
+
+#booking-button {
+    background-color:#778873;
+    color: #ffffff;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    width: 100%;
+    max-width: 400px;
+    margin-top: 10px;
+    transition: background-color 0.3s; /* เพิ่ม transition */
+}
+
+#booking-button:hover {
+    background-color: #5D4037; /* ปรับสี hover ให้เข้มขึ้น */
+}
+
+/* หมวดหมู่เมนูแนะนำ */
+.featured-menu {
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.menu-list {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.menu-item {
+    text-decoration: none;
+    background-color: #e0e0e0; 
+    color: #333;
+    padding: 12px 25px;
+    border-radius: 4px;
+    font-weight: bold;
+    transition: background-color 0.3s, transform 0.3s;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.menu-item:hover {
+    background-color: #b3b3b3;
+    transform: translateY(-2px);
+}
+
+/* Gallery Grid: ทำให้มีช่องว่าง (เว้น) */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px; 
+    padding: 20px; 
+}
+
+/* Gallery Item */
+.gallery-item {
+    border-radius: 10px; 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    background-color: #fff; /* เปลี่ยนสีพื้นหลังให้สว่าง */
+    overflow: hidden;
+    transition: transform 0.3s;
+}
+
+.gallery-item a {
+    display: block; 
+    text-decoration: none; 
+    color: #333; 
+    font-weight: bold;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+.gallery-item b { 
+    display: block; 
+    text-align: center; 
+    padding: 10px; 
+    background-color: #778873;
+    color: #F1F3E0;
+}
+
+/* Hover Effect */
+.gallery-item:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    z-index: 10;
+}
+
+/* รีวิวลูกค้า (เปลี่ยนเป็นรีวิวอาหาร) */
+.customer-reviews {
+    padding: 30px 20px;
+    text-align: center;
+    background-color: #fff;
+}
+
+.review-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.review-card {
+    background-color: #f9f9f9;
+    border: 1px solid #eee;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    text-align: left;
+}
+
+.review-card .stars {
+    color: #FFC107; /* สีเหลืองทอง */
+    font-size: 1.2em;
+    margin-bottom: 10px;
+}
+
+.review-card p {
+    font-style: italic;
+    color: #555;
+    line-height: 1.6;
+}
+
+.review-card strong {
+    display: block;
+    margin-top: 10px;
+    font-weight: 600;
+}
+
+/* ลบส่วนที่ไม่จำเป็นออก */
+    </style>
+</head>
+<body>
+    
+    <header class="promo-banner">
+        <h1>🍜 restaurant 🌶️</h1>
+        <p>รสชาติจัดจ้าน บรรยากาศอบอุ่น ต้องมาลอง!</p>
+    </header>
+    
+    <section class="booking-system">
+        <h2>🗓️ จองโต๊ะล่วงหน้า</h2>
+        <form id="booking-form">
+            <div class="booking-fields">
+                <input type="date" name="date" id="booking-date" required>
+                <input type="time" name="time" id="booking-time" value="19:00" required>
+                <select name="party-size" id="party-size" required>
+                    <option value="">จำนวนคน</option>
+                    <option value="2">2 ท่าน</option>
+                    <option value="4">4 ท่าน</option>
+                    <option value="6">6 ท่าน</option>
+                    <option value="8+">8 ท่านขึ้นไป</option>
+                </select>
+                <select name="area" id="booking-area">
+                    <option value="">โซน (ทั้งหมด)</option>
+                    <option value="indoor">ในห้องแอร์</option>
+                    <option value="outdoor">นอกระเบียง</option>
+                </select>
+            </div>
+            <button type="submit" id="booking-button">จองโต๊ะ</button>
+        </form>
+    </section>
+
+      <h2>✨ M E N U </h2>
+        <div class="menu-list">
+            <a href="Currie.html" class="menu-item">แกง (Currie)</a>
+            <a href="Stir-Fries.html" class="menu-item">ผัด (Stir-Fries)</a>
+            <a href="Spicy-Salads.html" class="menu-item">ยำ (Spicy Salads)</a>
+            <a href="Rice.html" class="menu-item"> ข้าว / เส้น (Rice / Noodles)</a>
+            <a href="Seafood.html" class="menu-item"> อาหารทะเล (Seafood)</a>
+            <a href="Desserts.htmL" class="menu-item"> ของหวาน (Desserts)</a>
+            <a href="Drinks.html" class="menu-item">เครื่องดื่ม (Drinks)</a>
+            <a href="Pasta.html" class="menu-item">พาสต้า (Pasta)</a>
+            <a href="Friedfood.html" class="menu-item">ของทอด (Fried food)</a>
+            <a href="Bakery.html" class="menu-item"> เบเกอรี่ (Bakery)</a>
+        </div>
+    </section>
+    <hr>
+    
+    <section class="featured-menu">
+        <h2>🔥 เมนูแนะนำประจำร้าน</h2>
+        <div class="gallery-grid">
+            
+            <div class="gallery-item">
+                <a href="Stir-Fries.html" onclick="openLightbox('url_1','คำอธิบายสำหรับ ผัด','desc-stir-fries')">
+                    <img src="https://s359.kapook.com/rq/580/435/50/pagebuilder/497a5dbd-4189-40a8-b841-535fbfec8db4.jpg" alt="ผัด (Stir-Fries)">
+                    <b>ผัด (Stir-Fries)</b>
+                </a>
+            </div>
+            <div class="gallery-item">
+                <a href="Spicy-Salads.html" onclick="openLightbox('url_2','คำอธิบายสำหรับ ยำ','desc-spicy-salads')">
+                    <img src="https://www.unileverfoodsolutions.co.th/dam/global-ufs/mcos/SEA/calcmenu/recipes/TH-recipes/salads/%E0%B8%A2%E0%B8%B3%E0%B8%9B%E0%B8%A5%E0%B8%B2%E0%B8%AB%E0%B8%A1%E0%B8%B6%E0%B8%81%E0%B8%A2%E0%B9%88%E0%B8%B2%E0%B8%87/%E0%B8%A2%E0%B8%B3%E0%B8%9B%E0%B8%A5%E0%B8%B2%E0%B8%AB%E0%B8%A1%E0%B8%B6%E0%B8%81%E0%B8%A2%E0%B9%88%E0%B8%B2%E0%B8%87_header.jpg" alt="ยำ (Spicy Salads)">
+                    <b>ยำ (Spicy Salads)</b>
+                </a>
+            </div>
+            <div class="gallery-item">
+                <a href="Desserts.html" onclick="openLightbox('url_3','คำอธิบายสำหรับ ของหวาน','desc-desserts')">
+                    <img src="https://bsthai.b-cdn.net/wp-content/uploads/2022/03/Screen-Shot-2565-03-21-at-14.02.14.png" alt="ของหวาน (Desserts)">
+                    <b>ของหวาน (Desserts)</b>
+                </a>
+            </div>
+            <div class="gallery-item">
+                <a href="Currie.html" onclick="openLightbox('url_4','คำอธิบายสำหรับ แกง','desc-currie')">
+                    <img src="https://d3h1lg3ksw6i6b.cloudfront.net/media/image/2021/03/29/a55016e1f0624f4e91d828bc6ed3bf02_What+Is+Curry%3F%3A+An+Exploration4.jpg" alt="แกง (Currie)">
+                    <b>แกง (Currie)</b>
+                </a>
+            </div>
+            <div class="gallery-item">
+                <a href="Drinks.html" onclick="openLightbox('url_5','คำอธิบายสำหรับ เครื่องดื่ม','desc-drinks')">
+                    <img src="https://insanelygoodrecipes.com/wp-content/uploads/2020/07/Cup-Of-Creamy-Coffee.png" alt="เครื่องดื่ม (Drinks)">
+                    <b>เครื่องดื่ม (Drinks)</b>
+                </a>
+            </div>
+            
+            <div class="gallery-item">
+                <a href="Seafood.html" onclick="openLightbox('url_6','คำอธิบายสำหรับ อาหารทะเล','desc-seafood')">
+                    <img src="https://www.thammachartseafood.com/cdn/shop/articles/sfm02.jpg?v=1645432415" alt="อาหารทะเล (Seafood)">
+                    <b> อาหารทะเล (Seafood)</b>
+                </a>
+            </div>
+            <div class="gallery-item">
+                <a href="Pasta.html" onclick="openLightbox('url_7','คำอธิบายสำหรับ พาสต้า','desc-pasta')">
+                    <img src="https://www.recipetineats.com/tachyon/2014/06/Pasta1.jpg" alt= "พาสต้า">
+                    <b>พาสต้า (Pasta)</b>
+                </a>
+            </div>
+            <div class="gallery-item">
+                <a href="Rice.html" onclick="openLightbox('url_8','คำอธิบายสำหรับ ข้าว / เส้น','desc-rice-noodles')">
+                    <img src="https://f.ptcdn.info/624/030/000/1429765739-naibanncom-o.jpg" alt="ข้าว / เส้น">
+                    <b>ข้าว / เส้น (Rice / Noodles)</b>
+                </a>
+            </div>
+            <div class="gallery-item">
+                <a href="Friedfood.html" onclick="openLightbox('url_9','คำอธิบายสำหรับ ของทอด','desc-fried-food')">
+                    <img src="https://s359.kapook.com/r/600/auto/pagebuilder/ba919a38-ce98-435a-9628-a9efddee5aa5.jpg" alt="ของทอด">
+                    <b>ของทอด (Fried food)</b>
+                </a>
+            </div>
+            <div class="gallery-item">
+                <a href="Bakery.html" onclick="openLightbox('url_10','คำอธิบายสำหรับ แซนด์วิช/เบเกอรี่','desc-bakery')">
+                    <img src="https://images.squarespace-cdn.com/content/v1/68c83f3ff3dcae075c038431/cf15b2f0-bd85-4aa4-bb9b-1f7956e28b4f/31_Bread_Array_V1.png" alt="แซนด์วิช/เบเกอรี่ (Sandwich / Bakery)">
+                    <b>เบเกอรี่ (Bakery)</b>
+                </a>
+            </div>
+            
+        </div>
+        
+      
+
+    <hr>
+
+    <section class="customer-reviews">
+        <h2>⭐️ รีวิวความอร่อยจากลูกค้า</h2>
+        <div id="reviews-container" class="review-grid">
+            <div class="review-card">
+                <div class="stars">⭐️⭐️⭐️⭐️⭐️</div>
+                <p>“ข้าวผัดต้มยำกุ้งที่นี่อร่อยที่สุดในย่านนี้! รสชาติเข้มข้นถึงใจมากค่ะ พนักงานบริการดีเยี่ยม”</p>
+                <strong>— คุณดา (ลูกค้าประจำ)</strong>
+            </div>
+            <div class="review-card">
+                <div class="stars">⭐️⭐️⭐️⭐️⭐️</div>
+                <p>“ชอบบรรยากาศร้านมาก เหมาะกับการพาครอบครัวมาทานอาหารวันหยุด เมนูยำแซ่บมากค่ะ ต้องสั่งทุกครั้ง!”</p>
+                <strong>— คุณโอ๊ต</strong>
+            </div>
+            <div class="review-card">
+                <div class="stars">⭐️⭐️⭐️⭐️</div>
+                <p>“อาหารอร่อยทุกอย่างค่ะ แต่ช่วงเย็นคนค่อนข้างเยอะ อาจจะต้องรอนิดหน่อย แนะนำให้จองล่วงหน้าเลยค่ะ”</p>
+                <strong>— คุณนัท</strong>
+            </div>
+        </div>
+    </section>
+
+    <hr>
+</body>
+</html>

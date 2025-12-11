@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - รูปภาพ 2 บรรทัด</title>
+    <style>
+        /* การตั้งค่า BODY และพื้นหลัง */
+        body {
+            /* ต้องมีภาพชื่อ win.png ในโฟลเดอร์ images/ จึงจะแสดงผล */
+            background-image: url(images/win.png); 
+            background-color: #8FA31E;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            margin: 0;
+            background-attachment: fixed;
+            background-size: cover;
+        }
+        h1{
+            color: rgb(255, 255, 255);
+            text-shadow: -3px -1px 10px #8CA9FF;
+            text-align: center;
+            padding-top: 20px;
+        }
+      h3{
+            color: rgb(0, 0, 0);
+            text-shadow: -3px -1px 10px #f5f5f5;
+            text-align: center;
+            padding-top: 20px;
+        }
+ h2{
+            color: rgb(255, 255, 255);
+            
+        }
+        /* Navbar */
+        .navbar {
+            background-color: #556B2F;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+        }
+        .navbar ul { list-style: none; display: flex; margin: 0; padding: 0; }
+        .navbar ul li { margin: 0 15px; }
+        .navbar ul li a {
+            color: #fff; text-decoration: none; font-weight: bold;
+            padding: 8px 12px; border-radius: 4px;
+            transition: background 0.3s;
+        }
+        .navbar ul li a:hover { background: rgba(255,255,255,0.6); color: #660B05; }
+        .logo { color: #ffffff; font-weight: bold; font-size: 1.5em; }
+
+        /* Gallery Grid: ทำให้มีช่องว่าง (เว้น) */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px; 
+            padding: 20px; 
+        }
+        .featured-menu {
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.menu-list {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.menu-item {
+    text-decoration: none;
+    background-color: #e0e0e0; 
+    color: #333;
+    padding: 12px 25px;
+    border-radius: 4px;
+    font-weight: bold;
+    transition: background-color 0.3s, transform 0.3s;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.menu-item:hover {
+    background-color: #b3b3b3;
+    transform: translateY(-2px);
+}
+        /* Gallery Item */
+        .gallery-item {
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(255, 255, 255, 0.3);
+            background-color: rgba(150, 3, 3, 0.7);
+            overflow: hidden;
+            transition: transform 0.3s;
+            cursor: pointer; 
+        }
+        .gallery-item a {
+            display: block; 
+            text-decoration: none; 
+            color: white; 
+            font-weight: bold;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+        .gallery-item b { 
+            display: block; 
+            text-align: center; 
+            padding: 10px; 
+            background-color:#556B2F;
+        }
+
+        /* Hover Effect */
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(255,255,255,0.6);
+            z-index: 10;
+        }
+
+        /* Lightbox - โค้ดใหม่ */
+        .lightbox { 
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9); /* พื้นหลังทึบ */
+            display: none; /* ซ่อนไว้ก่อน */
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .lightbox-content { 
+            background: #fff; 
+            padding: 20px; 
+            border-radius: 12px; 
+            max-width: 90%;
+            width: 500px; /* จำกัดความกว้าง */
+            text-align: center; 
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+            position: relative;
+        }
+        .lightbox-content img { 
+            max-width: 100%; 
+            height: auto;
+            max-height: 300px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        .lightbox-content h2 { 
+            color: #222222; 
+            margin-top: 0;
+        }
+        .lightbox-details p {
+            color: #333;
+            text-align: left;
+            margin: 5px 0;
+            border: none;
+            background: none;
+            padding: 0;
+            max-width: none;
+        }
+        .close { 
+            position: absolute; 
+            top: 10px; 
+            right: 20px; 
+            font-size: 30px; 
+            font-weight: bold; 
+            color: #B6771D; 
+            cursor: pointer; 
+            transition: color 0.3s;
+        }
+        .close:hover {
+            color: #222222;
+        }
+        .order-controls {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+            display: flex; /* จัดเรียงองค์ประกอบในแนวนอน */
+            justify-content: space-between; /* เว้นช่องไฟระหว่างองค์ประกอบ */
+            align-items: center;
+            flex-wrap: wrap; /* ให้ขึ้นบรรทัดใหม่ในหน้าจอมือถือ */
+        }
+        .order-controls label, .order-controls select, .order-controls input, .order-controls button {
+            margin-right: 5px;
+            padding: 8px;
+            border-radius: 4px;
+            margin-bottom: 10px; /* เพิ่มระยะห่างด้านล่างสำหรับหน้าจอเล็ก */
+        }
+        #order-button {
+            background-color: #B6771D;
+            color: white;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        #order-button:hover {
+            background-color: #000000;
+        }
+        #item-quantity {
+            width: 40px !important;
+            text-align: center;
+        }
+        
+        .customer-reviews {
+    padding: 30px 20px;
+    text-align: center;
+    background-color: #fff;
+}
+
+.review-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.review-card {
+    background-color: #f9f9f9;
+    border: 1px solid hsl(0, 0%, 100%);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    text-align: left;
+}
+
+.review-card .stars {
+    color: #222222; /* สีเหลืองทอง */
+    font-size: 1.2em;
+    margin-bottom: 10px;
+}
+
+.review-card p {
+    font-style: italic;
+    color: #555;
+    line-height: 1.6;
+}
+
+.review-card strong {
+    display: block;
+    margin-top: 10px;
+    font-weight: 600;
+}
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">ผัด (Stir-Fries)</div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+        </ul>
+    </nav>
+       
+      <h2>✨ M E N U </h2>
+        <div class="menu-list">
+            <a href="Currie.html" class="menu-item">แกง (Currie)</a>
+            <a href="Stir-Fries.html" class="menu-item">ผัด (Stir-Fries)</a>
+            <a href="Spicy-Salads.html" class="menu-item">ยำ (Spicy Salads)</a>
+            <a href="Rice.html" class="menu-item"> ข้าว / เส้น (Rice / Noodles)</a>
+            <a href="Seafood.html" class="menu-item"> อาหารทะเล (Seafood)</a>
+            <a href="Desserts.htmL" class="menu-item"> ของหวาน (Desserts)</a>
+            <a href="Drinks.html" class="menu-item">เครื่องดื่ม (Drinks)</a>
+            <a href="Pasta.html" class="menu-item">พาสต้า (Pasta)</a>
+            <a href="Friedfood.html" class="menu-item">ของทอด (Fried food)</a>
+            <a href="Bakery.html" class="menu-item"> เบเกอรี่ (Bakery)</a>
+        </div>
+    </section>
+
+    
+    <section>
+        <div class="gallery-grid">
+            
+            <div class="gallery-item">
+                <a href="javascript:void(0)" onclick="openLightbox('https://recipe.sgethai.com/wp-content/uploads/2025/09/09092025-spicy-glass-noodle-salad-05.webp', 'ยำวุ้นเส้น', 'เมนูยำพื้นฐานที่ได้รับความนิยมมากที่สุด ประกอบด้วยวุ้นเส้น, กุ้ง, หมึก, หมูสับ, และถั่วลิสง', '75.00', '100.00', '150.00')">
+                    <img src="https://recipe.sgethai.com/wp-content/uploads/2025/09/09092025-spicy-glass-noodle-salad-05.webp" alt="Fried Chicken 1">
+                    <b>ยำวุ้นเส้น</b>
+                </a>
+            </div>
+            <div class="gallery-item">
+                <a href="javascript:void(0)" onclick="openLightbox('https://s359.kapook.com/pagebuilder/dd8fa42d-01a2-48c1-b146-a0770bf7d499.jpg', 'ยำมาม่า', 'ใช้เส้นมาม่าลวกแทนวุ้นเส้น คล้ายยำวุ้นเส้นแต่มีรสชาติเข้มข้นแบบเครื่องปรุงมาม่า', '80.00', '120.00', '160.00')">
+                    <img src="https://s359.kapook.com/pagebuilder/dd8fa42d-01a2-48c1-b146-a0770bf7d499.jpg" alt="Crispy Pork Belly 2">
+                    <b>ยำมาม่า</b>
+                </a>
+            </div>
+            <div class="gallery-item">
+                <a href="javascript:void(0)" onclick="openLightbox('https://i.ytimg.com/vi/SuOtdmFQRIo/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLAHzJgfBTa6vyJ8mKaG-NQFG5BpWQ', 'ยำทะเล', 'เมนูยำที่มีส่วนผสมของกุ้ง, หมึก, ปลาหมึก และเครื่องปรุงรสจัดจ้าน', '75.00', '100.00', '150.00')">
+                    <img src="https://i.ytimg.com/vi/SuOtdmFQRIo/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLAHzJgfBTa6vyJ8mKaG-NQFG5BpWQ" alt="Panang 3">
+                    <b>ยำทะเล</b>
+                </a>
+            </div>
+            <div class="gallery-item">
+                <a href="javascript:void(0)" onclick="openLightbox('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbaS4bn3QiKM4l__8Rdjfloeoh29-fZdG88g&s','ยำคอหมูย่าง','ใช้คอหมูย่างที่นุ่มและมีมันแทรกมาหั่นเป็นชิ้น คลุกเคล้ากับน้ำยำและข้าวคั่วหอมๆ', '75.00', '100.00', '150.00')">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbaS4bn3QiKM4l__8Rdjfloeoh29-fZdG88g&s" alt="Panang 4">
+                    <b>ยำคอหมูย่าง</b>
+                </a>
+            </div>
+            <div class="gallery-item">
+                <a href="javascript:void(0)" onclick="openLightbox('https://img.kapook.com/u/2017/surauch/cooking/e1_10.jpg', 'ยำปลาดุกฟู','ใช้ปลาดุกฟูกรอบคลุกเคล้ากับน้ำยำรสจัดจ้านและเครื่องเคียงต่างๆ', '75.00', '100.00', '150.00')">
+                    <img src="https://img.kapook.com/u/2017/surauch/cooking/e1_10.jpg" alt="Panang 5">
+                    <b>ยำปลาดุกฟู</b>
+                </a>
+            </div>
+            <div class="gallery-item">
+                <a href="javascript:void(0)" onclick="openLightbox('https://www.easycookingmenu.com/media/k2/items/cache/97682e7a1e3f8c89901359872d5bb48e_XL.jpg', ' ยำไข่แดงเค็ม',  'ใช้ไข่แดงเค็มที่เนื้อสัมผัสหนึบๆ มาคลุกกับน้ำยำที่ใส่หอมแดง พริก และขึ้นฉ่าย', '75.00', '100.00', '150.00')">
+                    <img src="https://www.easycookingmenu.com/media/k2/items/cache/97682e7a1e3f8c89901359872d5bb48e_XL.jpg" alt="Panang 6">
+                    <b>ยำไข่แดงเค็ม</b>
+                </a>
+            </div>
+            <div class="gallery-item">
+                <a href="javascript:void(0)" onclick="openLightbox('https://www.pholfoodmafia.com/wp-content/uploads/2021/01/6Winged-Bean-Salad.jpg', 'ยำถั่วพู', 'ใช้ถั่วพูซอยละเอียด คลุกเคล้ากับกุ้ง, หมูสับ, ไข่ต้ม, และน้ำยำกะทิรสชาติกลมกล่อม', '75.00', '100.00', '150.00')">
+                    <img src="https://www.pholfoodmafia.com/wp-content/uploads/2021/01/6Winged-Bean-Salad.jpg" alt="Panang 7">
+                    <b>ยำถั่วพู</b>
+                </a>
+            </div>
+            <div class="gallery-item">
+                <a href="javascript:void(0)" onclick="openLightbox('https://www.unileverfoodsolutions.co.th/dam/global-ufs/mcos/SEA/calcmenu/recipes/TH-recipes/salads/%E0%B8%A2%E0%B8%B3%E0%B8%AA%E0%B8%B2%E0%B8%A1%E0%B8%81%E0%B8%A3%E0%B8%AD%E0%B8%9A%E0%B9%80%E0%B8%88/%E0%B8%A2%E0%B8%B3%E0%B8%AA%E0%B8%B2%E0%B8%A1%E0%B8%81%E0%B8%A3%E0%B8%AD%E0%B8%9A%E0%B9%80%E0%B8%88_header.jpg', 'ยำสามกรอบ', 'ประกอบด้วยอาหารสามอย่างที่ทอดกรอบ (เช่น เม็ดมะม่วงหิมพานต์, หนังปลาทอด, หรือหมึกกรอบ) คลุกกับน้ำยำ', '75.00', '100.00', '150.00')">
+                    <img src="https://www.unileverfoodsolutions.co.th/dam/global-ufs/mcos/SEA/calcmenu/recipes/TH-recipes/salads/%E0%B8%A2%E0%B8%B3%E0%B8%AA%E0%B8%B2%E0%B8%A1%E0%B8%81%E0%B8%A3%E0%B8%AD%E0%B8%9A%E0%B9%80%E0%B8%88/%E0%B8%A2%E0%B8%B3%E0%B8%AA%E0%B8%B2%E0%B8%A1%E0%B8%81%E0%B8%A3%E0%B8%AD%E0%B8%9A%E0%B9%80%E0%B8%88_header.jpg" alt="Panang 8">
+                    <b>ยำสามกรอบ</b>
+                </a>
+            </div>
+            <div class="gallery-item">
+                <a href="javascript:void(0)" onclick="openLightbox('https://recipe.sgethai.com/wp-content/uploads/2025/06/260625-spicy-vietnamese-sausage-salad-cover.webp', 'ยำหมูยอ', 'ใช้หมูยอหั่นเป็นชิ้นหนาๆ คลุกเคล้ากับน้ำยำ ใส่หอมใหญ่ มะเขือเทศ และขึ้นฉ่าย', '75.00', '100.00', '150.00')">
+                    <img src="https://recipe.sgethai.com/wp-content/uploads/2025/06/260625-spicy-vietnamese-sausage-salad-cover.webp" alt="Panang 9">
+                    <b>ยำหมูยอ</b>
+                </a>
+            </div>
+            <div class="gallery-item">
+                <a href="javascript:void(0)" onclick="openLightbox('https://www.unileverfoodsolutions.co.th/dam/global-ufs/mcos/SEA/calcmenu/recipes/TH-recipes/salads/%E0%B8%A2%E0%B8%B3%E0%B9%80%E0%B8%AB%E0%B9%87%E0%B8%94%E0%B8%9F%E0%B8%B2%E0%B8%87/%E0%B8%A2%E0%B8%B3%E0%B9%80%E0%B8%AB%E0%B9%87%E0%B8%94%E0%B8%9F%E0%B8%B2%E0%B8%87_header.jpg', 'ยำเห็ด', 'เป็นตัวเลือกที่ดีสำหรับผู้ที่ทานมังสวิรัติหรือต้องการหลีกเลี่ยงเนื้อสัตว์ ใช้เห็ดหลากหลายชนิด เช่น เห็ดเข็มทอง, เห็ดหูหนู, หรือเห็ดนางฟ้า', '75.00', '100.00', '150.00')">
+                    <img src="https://www.unileverfoodsolutions.co.th/dam/global-ufs/mcos/SEA/calcmenu/recipes/TH-recipes/salads/%E0%B8%A2%E0%B8%B3%E0%B9%80%E0%B8%AB%E0%B9%87%E0%B8%94%E0%B8%9F%E0%B8%B2%E0%B8%87/%E0%B8%A2%E0%B8%B3%E0%B9%80%E0%B8%AB%E0%B9%87%E0%B8%94%E0%B8%9F%E0%B8%B2%E0%B8%87_header.jpg" alt="Panang 10">
+                    <b>ยำเห็ด</b>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
+        <div class="lightbox-content" onclick="event.stopPropagation()">
+            <span class="close" onclick="closeLightbox()">&times;</span>
+            <img id="lightbox-img" src="" alt="Detail Image">
+            <h2 id="lightbox-title"></h2>
+            <div class="lightbox-details">
+                <p><strong>รายละเอียด:</strong> <span id="lightbox-description"></span></p>
+                <p><strong>ขนาดที่เลือก:</strong> <span id="lightbox-size-display">S</span></p> 
+                <p><strong>ราคาต่อหน่วย:</strong> <span id="lightbox-price-display">0.00 บาท</span></p> 
+                <p style="font-size: 1.2em; font-weight: bold; color: #660B05;"><strong>ราคารวม:</strong> <span id="lightbox-total-price">0.00 บาท</span></p>
+            </div>
+            
+            <div class="order-controls">
+                <label for="item-size">เลือกขนาด:</label>
+                <select id="item-size" onchange="updatePrice(); calculateTotal();"> 
+                    <option value="S">S</option>
+                    <option value="M">M</option>
+                    <option value="L">L</option>
+                </select>
+
+                <label for="item-quantity">จำนวน:</label>
+                <input type="number" id="item-quantity" value="1" min="1" max="99" oninput="calculateTotal()">
+
+                <button id="order-button" onclick="placeOrder()">กดสั่งซื้อ</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // ตัวแปร Global สำหรับเก็บข้อมูลราคาของเมนูที่เปิดอยู่ (ต่อขนาด S, M, L)
+        let currentPrices = {};
+
+        function openLightbox(imgSrc, title, description, priceS, priceM, priceL) {
+            // 1. เก็บข้อมูลราคา S, M, L
+            currentPrices = {
+                'S': priceS,
+                'M': priceM,
+                'L': priceL
+            };
+
+            // 2. ตั้งค่าข้อมูลใน Lightbox
+            document.getElementById('lightbox-img').src = imgSrc;
+            document.getElementById('lightbox-title').textContent = title;
+            document.getElementById('lightbox-description').textContent = description;
+            
+            // 3. กำหนดขนาดเริ่มต้นเป็น 'S' และจำนวนเริ่มต้นเป็น '1'
+            document.getElementById('item-size').value = 'S'; 
+            document.getElementById('item-quantity').value = '1';
+
+            // 4. เรียกทั้งสองฟังก์ชันเมื่อเปิด Lightbox เพื่อแสดงราคาเริ่มต้น
+            updatePrice(); 
+            calculateTotal(); 
+            
+            // 5. แสดง Lightbox
+            document.getElementById('lightbox').style.display = 'flex';
+        }
+
+        function updatePrice() {
+            const selectedSize = document.getElementById('item-size').value;
+            const newPrice = currentPrices[selectedSize];
+            
+            // อัปเดตราคาต่อหน่วย
+            document.getElementById('lightbox-price-display').textContent = `${parseFloat(newPrice).toFixed(2)} บาท`;
+
+            // อัปเดตขนาดที่แสดงในรายละเอียด
+            document.getElementById('lightbox-size-display').textContent = selectedSize;
+            
+            // เรียก calculateTotal เพื่ออัปเดตยอดรวมเมื่อราคาต่อหน่วยเปลี่ยน
+            calculateTotal(); 
+        }
+        
+        // ฟังก์ชัน: คำนวณราคารวม
+        function calculateTotal() {
+            const selectedSize = document.getElementById('item-size').value;
+            // แปลงราคาเป็น float
+            const pricePerUnit = parseFloat(currentPrices[selectedSize] || 0); 
+            
+            let quantity = parseInt(document.getElementById('item-quantity').value); // จำนวน
+
+            // การตรวจสอบความถูกต้องของจำนวน (ไม่ให้เป็นลบหรือว่างเปล่า)
+            if (isNaN(quantity) || quantity < 1) {
+                quantity = 1;
+                document.getElementById('item-quantity').value = 1;
+            }
+
+            const totalPrice = pricePerUnit * quantity;
+            
+            // แสดงราคารวมใน Lightbox (ใช้ .toFixed(2) เพื่อให้มีทศนิยม 2 ตำแหน่ง)
+            document.getElementById('lightbox-total-price').textContent = `${totalPrice.toFixed(2)} บาท`;
+        }
+
+
+        function closeLightbox(event) {
+            // ตรวจสอบว่าคลิกที่พื้นหลังสีดำเท่านั้น
+            if (event && event.target.id !== 'lightbox') {
+                return;
+            }
+            // ซ่อน Lightbox
+            document.getElementById('lightbox').style.display = 'none';
+        }
+
+        function placeOrder() {
+            // ดึงข้อมูลการสั่งซื้อ
+            const title = document.getElementById('lightbox-title').textContent;
+            const quantity = document.getElementById('item-quantity').value;
+            const size = document.getElementById('item-size').value;
+            const price = currentPrices[size];
+            
+            // ดึงราคารวมที่คำนวณแล้วมาแสดงใน Alert
+            const totalPriceDisplay = document.getElementById('lightbox-total-price').textContent; 
+
+            // แสดงข้อความยืนยัน
+            alert(`
+                ✅ ได้รับคำสั่งซื้อแล้ว!
+                เมนู: ${title}
+                ขนาด: ${size}
+                ราคาต่อชิ้น: ${parseFloat(price).toFixed(2)} บาท
+                จำนวน: ${quantity} ชิ้น
+                --------------------
+                ราคารวม: ${totalPriceDisplay}
+                (ข้อมูลนี้ยังไม่ถูกส่งไปยังระบบจริง)
+            `);
+            
+            closeLightbox();
+        }
+    </script>
+   <hr>
+
+    <section class="customer-reviews">
+        <h3>⭐️ รีวิวความอร่อยจากลูกค้า</h3>
+        <div id="reviews-container" class="review-grid">
+            <div class="review-card">
+                <div class="stars">⭐️⭐️⭐️⭐️⭐️</div>
+                <p>“ข้าวผัดต้มยำกุ้งที่นี่อร่อยที่สุดในย่านนี้! รสชาติเข้มข้นถึงใจมากค่ะ พนักงานบริการดีเยี่ยม”</p>
+                <strong>— คุณดา (ลูกค้าประจำ)</strong>
+            </div>
+            <div class="review-card">
+                <div class="stars">⭐️⭐️⭐️⭐️⭐️</div>
+                <p>“ชอบบรรยากาศร้านมาก เหมาะกับการพาครอบครัวมาทานอาหารวันหยุด เมนูยำแซ่บมากค่ะ ต้องสั่งทุกครั้ง!”</p>
+                <strong>— คุณโอ๊ต</strong>
+            </div>
+            <div class="review-card">
+                <div class="stars">⭐️⭐️⭐️⭐️</div>
+                <p>“อาหารอร่อยทุกอย่างค่ะ แต่ช่วงเย็นคนค่อนข้างเยอะ อาจจะต้องรอนิดหน่อย แนะนำให้จองล่วงหน้าเลยค่ะ”</p>
+                <strong>— คุณนัท</strong>
+            </div>
+        </div>
+    </section>
+
+    <hr>
+</body>
+</html>
